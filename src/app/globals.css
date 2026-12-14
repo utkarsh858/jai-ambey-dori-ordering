@@ -41,3 +41,10 @@ img { max-width:100%; }
   table.responsive-table tr td:last-child { border-bottom:0; }
   table.responsive-table td::before { content:attr(data-label); font-weight:700; color:var(--muted); text-align:left; flex-shrink:0; }
 }
+
+/* Retro themes (XP.css / 7.css skins loaded from /themes/) own the base
+   elements (body, button, input, select). Glue so the app chrome fits them. */
+html[data-theme="xp"] .card, html[data-theme="98"] .card, html[data-theme="win7"] .card { border-radius:8px 8px 0 0; }
+html[data-theme="xp"] .pill, html[data-theme="98"] .pill, html[data-theme="win7"] .pill { border-radius:0; }
+html[data-theme="xp"] .theme-picker, html[data-theme="98"] .theme-picker, html[data-theme="win7"] .theme-picker { border-radius:0; box-shadow:none; }
+html[data-theme="xp"] main, html[data-theme="98"] main, html[data-theme="win7"] main { max-width:1180px; }
