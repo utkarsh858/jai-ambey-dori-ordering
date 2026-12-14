@@ -123,7 +123,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                 </p>
                 {order.status !== "cancelled" && (() => {
                   const stat = packStats.get(order.id) ?? { packed: 0, total: 0 };
-                  const done = stat.total > 0 && stat.packed === stat.total;
+                  const done = stat.packed === stat.total && (stat.total > 0 || order.stage === "packed_ready" || order.stage === "dispatch_approved");
                   return (
                     <p style={{ margin: "0 0 0.5rem", fontWeight: 700, color: done ? "#2e7d32" : "#c62828" }} title="Items packed / total items">
                       Packed: {stat.packed}/{stat.total}
@@ -140,7 +140,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                 {order.status !== "completed" && order.status !== "cancelled" && (
                   <ActionButton label="Cancel order" busyLabel="Cancelling..." danger confirmText={`Cancel order ${order.order_number}? Stock will be released.`} onAction={cancelOrderAsAdmin.bind(null, order.id)} />
                 )}
-                {order.status !== "completed" && order.status !== "cancelled" && (
+                {order.status !== "completed" && order.status !== "cancelled" && order.stage === "dispatch_approved" && (
                   <form action={markOrderComplete} style={{ display: "inline" }}>
                     <input type="hidden" name="orderId" value={order.id} />
                     <button type="submit" className="small" style={{ fontSize: "0.9rem", padding: "0.5rem 1rem" }}>
