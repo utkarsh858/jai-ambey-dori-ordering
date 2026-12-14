@@ -22,7 +22,7 @@ export function Pagination({ page, total, param, searchParams, basePath }: Props
   };
 
   return (
-    <nav aria-label="Pagination" style={{ display: "flex", gap: "1rem", alignItems: "center", marginTop: "1rem" }}>
+    <nav aria-label="Pagination" style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem 1rem", alignItems: "center", marginTop: "1rem" }}>
       {page > 1 ? <Link href={href(page - 1)}>← Newer</Link> : <span style={{ opacity: 0.4 }}>← Newer</span>}
       <span>
         Page {page} of {totalPages} ({total} total)

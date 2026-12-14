@@ -66,7 +66,7 @@ export default async function ManagerPage({ searchParams }: { searchParams: Prom
       <section className="card">
         <h2>Assigned inventory</h2>
         {inventory?.length ? (
-          <table>
+          <table className="responsive-table">
             <thead>
               <tr>
                 <th>Item</th>
@@ -80,14 +80,14 @@ export default async function ManagerPage({ searchParams }: { searchParams: Prom
                 const item = Array.isArray(row.items) ? row.items[0] : row.items;
                 return (
                   <tr key={row.item_id}>
-                    <td>
+                    <td data-label="Item">
                       <strong>{item?.name}</strong>
                       <br />
                       <small>{item?.sku}</small>
                     </td>
-                    <td>{row.available_quantity}</td>
-                    <td>{row.reserved_quantity}</td>
-                    <td>
+                    <td data-label="Available">{row.available_quantity}</td>
+                    <td data-label="Reserved">{row.reserved_quantity}</td>
+                    <td data-label="Adjust stock">
                       <ManagerStockAdjuster
                         itemId={row.item_id}
                         itemName={item?.name ?? "Item"}
@@ -109,7 +109,7 @@ export default async function ManagerPage({ searchParams }: { searchParams: Prom
         <h2>Assigned packing tasks</h2>
         <ExportOrders />
         {tasks?.length ? (
-          <table>
+          <table className="responsive-table">
             <thead>
               <tr>
                 <th>Order</th>
@@ -125,22 +125,22 @@ export default async function ManagerPage({ searchParams }: { searchParams: Prom
             <tbody>
               {tasks.map((task) => (
                 <tr key={task.id}>
-                  <td>{task.order_number}</td>
-                  <td>{formatIST(task.created_at)}</td>
-                  <td>{task.buyer_code}</td>
-                  <td>
+                  <td data-label="Order">{task.order_number}</td>
+                  <td data-label="Date & time (IST)">{formatIST(task.created_at)}</td>
+                  <td data-label="Buyer code">{task.buyer_code}</td>
+                  <td data-label="Item code">
                     <ItemCodeButton sku={(Array.isArray(task.items) ? task.items[0]?.sku : (task.items as { sku?: string } | null)?.sku) ?? "N/A"} itemName={task.item_name} images={imagesByItem.get(task.item_id) ?? []} />
                   </td>
-                  <td>{task.item_name}</td>
-                  <td>{task.quantity}</td>
-                  <td>
+                  <td data-label="Item">{task.item_name}</td>
+                  <td data-label="Quantity">{task.quantity}</td>
+                  <td data-label="Stage">
                     {task.status === "cancelled" ? (
                       <span className="pill" style={{ backgroundColor: "#c62828", color: "#fff" }}>cancelled</span>
                     ) : (
                       <StageBadge stage={itemStage(task.order_stage ?? "placed", task.status === "packed" || task.status === "completed")} />
                     )}
                   </td>
-                  <td>
+                  <td data-label="Action">
                     {isOpen(task.status) && task.order_stage === "placed" ? (
                       <small>Awaiting admin approval</small>
                     ) : isOpen(task.status) ? (

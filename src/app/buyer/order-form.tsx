@@ -135,7 +135,7 @@ export function OrderForm({ items, stock }: { items: Item[]; stock: Record<strin
                   const value = Math.max(0, Math.floor(Number(e.target.value) || 0));
                   setQuantities({ ...quantities, [item.id]: Math.min(value, max) });
                 }}
-                style={{ width: "5rem" }}
+                className="qty-input"
               />
             </div>
             {expandedItem === item.id && (item.description_full || gallery.length > 0) && (

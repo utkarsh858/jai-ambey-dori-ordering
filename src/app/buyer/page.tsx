@@ -56,7 +56,7 @@ export default async function BuyerPage({ searchParams }: { searchParams: Promis
       <section className="card">
         <h2>Your orders</h2>
         <ExportOrders />
-        <table>
+        <table className="responsive-table">
           <thead>
             <tr>
               <th>Order</th>
@@ -68,10 +68,10 @@ export default async function BuyerPage({ searchParams }: { searchParams: Promis
           <tbody>
             {orders?.map((order) => (
               <tr key={order.order_number}>
-                <td><OrderDetailsButton order={toOrderDetailsWithPacking(order as never, false, packedByOrder.get(order.id) ?? new Set())} /></td>
-                <td>{formatIST(order.created_at)}</td>
-                <td>{order.status === "cancelled" ? <span className="pill">cancelled</span> : <StageBadge stage={order.stage ?? "placed"} />}</td>
-                <td>₹{(order.total_paise / 100).toFixed(2)}</td>
+                <td data-label="Order"><OrderDetailsButton order={toOrderDetailsWithPacking(order as never, false, packedByOrder.get(order.id) ?? new Set())} /></td>
+                <td data-label="Date & time (IST)">{formatIST(order.created_at)}</td>
+                <td data-label="Status">{order.status === "cancelled" ? <span className="pill">cancelled</span> : <StageBadge stage={order.stage ?? "placed"} />}</td>
+                <td data-label="Total">₹{(order.total_paise / 100).toFixed(2)}</td>
               </tr>
             ))}
           </tbody>
